@@ -1,13 +1,17 @@
 int removeDuplicates(int* nums, int numsSize) {
-    int ind=1;
-    for(int i=0;i<numsSize;i++)
+
+    int left=0;
+    int right=1;
+    while(right < numsSize)
     {
-        if(nums[i] != nums[ind-1])
+        if(nums[left] != nums[right])
         {
-            nums[ind]=nums[i];
-            ind++;
+              left++;
+            nums[left]=nums[right];
+          
+        }else{
+            right++;
         }
     }
-   
-    return ind;
+    return left+1;
 }
