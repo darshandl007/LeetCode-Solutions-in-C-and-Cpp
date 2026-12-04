@@ -1,29 +1,37 @@
+int min(int l,int r)
+        {
+            return l < r ? l:r;
+        }
 
 class Solution {
 public:
     int maxArea(vector<int>& height) {
 
-        int max=0;
-        int left=0;
-        int right = height.size()-1;
-        int area = 0;
-        while(left < right)
-        {
-             area= std::min(height[left],height[right]) *(right-left);
+        int area=0;
 
-            if(area > max)
+        int left=0;
+        int right=height.size()-1;
+        int maxarea =INT_MIN;
+
+        
+
+        while(left<right)
+        {
+            area = ((right-left) * min( height[left],height[right]));
+
+            if(area > maxarea)
             {
-                max = area;
+                maxarea=area;
             }
+
             if(height[left] < height[right])
             {
                 left++;
-            }else
-            {
+            }else{
                 right--;
             }
+
         }
-        
-        return max;
+        return maxarea;
     }
 };
