@@ -1,21 +1,18 @@
-void moveZeroes(int* nums, int numsSize)
-{
-    int index = 0;
+void moveZeroes(int* nums, int numsSize) {
 
-    // Move all non-zero elements to the front
-    for (int i = 0; i < numsSize; i++)
+    
+    int r=0;
+    
+   for(int i=0;i<numsSize;i++)
     {
-        if (nums[i] != 0)
+        if(nums[i] != 0)
         {
-            nums[index] = nums[i];
-            index++;
-        }
-    }
+            int temp=nums[i];
+            nums[i]=nums[r];
+            nums[r]=temp;
+            r++;
 
-    // Fill the remaining positions with zero
-    while (index < numsSize)
-    {
-        nums[index] = 0;
-        index++;
+        }
+        
     }
 }
